@@ -1,4 +1,4 @@
-There are a lot of things to be aware of.  A lot of the things you need to know are not documented or the documentation is wrong
+Notes for running on OSG at Duke, using a container.
 
 ## Data transfers
 
