@@ -30,20 +30,20 @@ Requirements = \
 +SingularityImage = "/cvmfs/singularity.opensciencegrid.org/beckermr/stackvana:latest"
 
 should_transfer_files = YES
-transfer_input_files = run-0812426088.sh,run-drsBMWRIZ-v1.yaml,mdet-v001.yaml,/local-scratch/esheldon/code-tarfiles/run-drsBMWRIZ-v1-osg09-codes.tar.gz,/local-scratch/esheldon/catsim-data.tar.gz
+transfer_input_files = run-0042130970.sh,run-drsBMWRIZ-v1.yaml,mdet-v001.yaml,/local-scratch/esheldon/code-tarfiles/codes-drsBMWRIZ-v1-codes.tar.gz,/local-scratch/esheldon/catsim-data.tar.gz
 
 # transfer only if the job completes
 when_to_transfer_output = ON_EXIT
 
-Executable = run-0812426088.sh
+Executable = run-0042130970.sh
 
-+job_name = "run-drsBMWRIZ-v1-osg09-0864965415"
-Output = run-drsBMWRIZ-v1-osg09-0864965415.out
-Error = run-drsBMWRIZ-v1-osg09-0864965415.err
-Arguments = 864965415 run-drsBMWRIZ-v1-osg09-0864965415.fits run-drsBMWRIZ-v1-osg09-0864965415.log
++job_name = "run-drsBMWRIZ-v1-osg09-1846125651"
+Output = run-drsBMWRIZ-v1-osg09-1846125651.out
+Error = run-drsBMWRIZ-v1-osg09-1846125651.err
+Arguments = 1846125651 run-drsBMWRIZ-v1-osg09-1846125651.fits run-drsBMWRIZ-v1-osg09-1846125651.log
 Queue
 
-# more jobs....
+# more jobs...
 ```
 
 ## example script
@@ -61,18 +61,20 @@ uname -a
 
 export OMP_NUM_THREADS=1
 
+# some sites are setting PYTHONPATH
+unset PYTHONPATH
 . /usr/local/share/stackvana-activate.sh
 
-# data used by every job
+# data needed by all jobs
 tar xvfz catsim-data.tar.gz
 export CATSIM_DIR=catsim-data
 
-# install some code that we shipped in a tar ball
+# pip install code from our tarball.
 # pip needs a place to write, /tmp seems to be full or not writeable
 export TMPDIR=.
 export PATH=$HOME/.local/bin:$PATH
 
-codes_tarfile=run-drsBMWRIZ-v1-codes.tar.gz
+codes_tarfile=codes-drsBMWRIZ-v1-codes.tar.gz
 tar xvfz ${codes_tarfile}
 codes_dir=$(echo ${codes_tarfile} | sed 's/\.tar\.gz//')
 
