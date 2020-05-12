@@ -11,7 +11,7 @@ Notes for running on OSG at Duke, using a container.
 
 * Containers will not work on usatlas machines, despite them advertising they they support singularity.  There is some error with the local scratch directory.  These machines must be explicitly removed from consideration.
 * The singularity wrapper sometimes is setting or passing along environment variables such as PYTHONPATH, which you need to explicitly unset.  E.g the code was accidentally trying to load python 2.7 libraries from the system because of this.
-* The singularity container is set up read only, so any code installs must be done in the directory where the job stars.  I'm pip installing code I sent in a tarball and that works.  Note the default temporary directory is unwriteable so you need to set on, I did `export TMPDIR=.` and this works.
+* The singularity container is set up read only, so any code installs must be done in the directory where the job stars.  I'm pip installing code I sent in a tarball and that works.  Note the default temporary directory is unwriteable so you need to set one explicitly, I did `export TMPDIR=.` and this works.
 
 ## Example condor submit file with a container
 
