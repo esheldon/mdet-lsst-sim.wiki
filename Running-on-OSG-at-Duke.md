@@ -5,7 +5,7 @@ Notes for running on OSG at Duke, using a container.
 * Many machines will not have access to http/https, so you need to ship all your data, including all code.  You can't rely on pip installing anything, for example, and you can't wget/ftp etc. your data.
 * The documentation recommends using the condor file transfer system for files of size <~ 100Mb but this will generally cause a too high load on the system at Duke.  This is because Duke is configured to allow 100 simultaneous transfers, and the transfers all go through the login node.  Load of 100 on a 4 core system causes instability.  Make sure to pack everything into one or two tarballs rather than many files to keep the load down.
 * A better way would be to use the distributed file system cvmfs, with the StashCache mechanism but this doesn't work at Duke.
-* This leaves our hands tied.  Currently I just cross my fingers and hope the condor system doesn't start too many jobs at once.
+* This leaves our hands tied.  Currently I just cross my fingers and hope the condor system doesn't start too many jobs at once.  I've noticed that the load problems are worst when there are jobs from other users starting at the same time.
 
 ## Containers
 
